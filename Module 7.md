@@ -16,12 +16,47 @@ Else
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+
+struct Person
+{
+    int age;
+    char name[50];
+};
+
+int main()
+{
+    struct Person p[1];
+    int i;
+
+    for(i = 0; i < 1; i++)
+    {
+        scanf("%d", &p[i].age);
+        scanf("%s", p[i].name);
+    }
+
+    for(i = 0; i < 1; i++)
+    {
+        printf("\nAge:%d\n", p[i].age);
+        printf("Name:%svaccine:%d\n", p[i].name, p[i].age);
+
+        if(p[i].age > 18)
+            printf("eligibility:yes");
+        else
+            printf("eligibility:no");
+    }
+
+    return 0;
+}
+```
 
 
 Output:
 
-//paste your output here
+
+<img width="432" height="205" alt="Screenshot 2026-12-01 212156" src="https://github.com/user-attachments/assets/4dae0e9a-a8e4-47fa-bf2f-99e57b6a72f6" />
+
 
 
 Result:
@@ -44,15 +79,44 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+
+struct numbers
+{
+    int a, b;
+};
+
+struct numbers add(struct numbers n)
+{
+    struct numbers result;
+    result.a = n.a + n.b;
+    return result;
+}
+
+int main()
+{
+    struct numbers n, sum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &n.a, &n.b);
+
+    sum = add(n);
+
+    printf("Sum = %d", sum.a);
+
+    return 0;
+}
+```
 
 
 
 
 Output:
 
+<img width="322" height="77" alt="image" src="https://github.com/user-attachments/assets/8b8d9a89-c859-46a5-a427-c25eb6aa9d47" />
 
-//paste your output here
+
 
 
 
@@ -86,7 +150,35 @@ Use scanf to input the file name into the name array.
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+
+int main()
+{
+    FILE *p;
+    char name[100];
+
+    printf("Enter file name: ");
+    scanf("%s", name);
+
+    p = fopen(name, "w");
+
+    if (p == NULL)
+    {
+        printf("File creation failed");
+        return 1;
+    }
+
+    printf("File created successfully\n");
+    printf("File opened successfully\n");
+
+    fclose(p);
+
+    printf("File closed successfully");
+
+    return 0;
+}
+```
 
 
 
@@ -94,7 +186,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="407" height="145" alt="image" src="https://github.com/user-attachments/assets/e2ddf863-61f6-48d1-9aa8-f7a6633f04ca" />
+
 
 
 
@@ -133,7 +226,46 @@ Use scanf to input the file name into the name array and the number of strings i
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+
+int main()
+{
+    FILE *p;
+    char name[100], text[100];
+    int num, i;
+
+    printf("Enter file name: ");
+    scanf("%s", name);
+
+    printf("Enter number of strings: ");
+    scanf("%d", &num);
+
+    p = fopen(name, "w");
+
+    if (p == NULL)
+    {
+        printf("File opening failed");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    for (i = 0; i < num; i++)
+    {
+        printf("Enter string: ");
+        scanf(" %[^\n]", text);
+        fputs(text, p);
+        fputs("\n", p);
+    }
+
+    fclose(p);
+
+    printf("Data added successfully");
+
+    return 0;
+}
+```
 
 
 
@@ -141,7 +273,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="375" height="203" alt="image" src="https://github.com/user-attachments/assets/32283fe5-afbd-4081-a1cf-5e395b43ea64" />
+
 
 
 
@@ -187,15 +320,58 @@ Algorithm:
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
 
+struct subject
+{
+    char name[50];
+    int marks;
+};
+
+int main()
+{
+    struct subject *s;
+    int n, i;
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+
+    if (s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter subject name and marks: ");
+        scanf("%s %d", s[i].name, &s[i].marks);
+    }
+
+    printf("\nSubject Details:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Name: %s\tMarks: %d\n", s[i].name, s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+```
 
 
 
 Output:
 
 
-//paste your output here
+<img width="520" height="220" alt="image" src="https://github.com/user-attachments/assets/f3a13120-3969-4854-b16f-4137dfa3db84" />
+
 
 
 
