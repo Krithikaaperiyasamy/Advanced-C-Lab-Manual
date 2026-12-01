@@ -19,33 +19,26 @@ Program:
 ```
 #include <stdio.h>
 
-struct Person
+struct eligible
 {
     int age;
-    char name[50];
+    char n[50];
 };
 
 int main()
 {
-    struct Person p[1];
-    int i;
+    struct eligible e;
 
-    for(i = 0; i < 1; i++)
-    {
-        scanf("%d", &p[i].age);
-        scanf("%s", p[i].name);
-    }
+    printf("Enter name and age: ");
+    scanf("%s %d", e.n, &e.age);
 
-    for(i = 0; i < 1; i++)
-    {
-        printf("\nAge:%d\n", p[i].age);
-        printf("Name:%svaccine:%d\n", p[i].name, p[i].age);
+    if (e.age <= 6)
+        printf("Vaccine Eligibility: No\n");
+    else
+        printf("Vaccine Eligibility: Yes\n");
 
-        if(p[i].age > 18)
-            printf("eligibility:yes");
-        else
-            printf("eligibility:no");
-    }
+    printf("Name: %s\n", e.n);
+    printf("Age: %d\n", e.age);
 
     return 0;
 }
@@ -55,7 +48,7 @@ int main()
 Output:
 
 
-<img width="432" height="205" alt="Screenshot 2026-12-01 212156" src="https://github.com/user-attachments/assets/4dae0e9a-a8e4-47fa-bf2f-99e57b6a72f6" />
+<img width="530" height="162" alt="image" src="https://github.com/user-attachments/assets/fdd1fd7d-fc79-4e38-89ac-8838519b354d" />
 
 
 
