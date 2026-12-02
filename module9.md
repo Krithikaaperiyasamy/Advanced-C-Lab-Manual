@@ -13,11 +13,76 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#define SIZE 5
 
+int stack[SIZE], top = -1;
+
+void display()
+{
+    int i;
+
+    if (top == -1)
+    {
+        printf("Stack is empty");
+    }
+    else
+    {
+        printf("Stack elements are:\n");
+
+        for (i = top; i >= 0; i--)
+            printf("%d\n", stack[i]);
+    }
+}
+
+int main()
+{
+    int choice, value;
+
+    while (1)
+    {
+        printf("\n1.Push\n2.Pop\n3.Display\n4.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                if (top == SIZE - 1)
+                    printf("Stack Overflow\n");
+                else
+                {
+                    printf("Enter value: ");
+                    scanf("%d", &value);
+                    stack[++top] = value;
+                }
+                break;
+
+            case 2:
+                if (top == -1)
+                    printf("Stack Underflow\n");
+                else
+                    printf("Deleted element: %d\n", stack[top--]);
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                return 0;
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+}
+```
 Output:
 
-//paste your output here
+<img width="658" height="710" alt="image" src="https://github.com/user-attachments/assets/de8acce4-5376-43ce-9ef3-59bc21fb4006" />
+
 
 
 
@@ -36,11 +101,41 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#define SIZE 5
 
+float stack[SIZE];
+int top = -1;
+
+void push(float value)
+{
+    if (top == SIZE - 1)
+    {
+        printf("Stack Overflow\n");
+    }
+    else
+    {
+        stack[++top] = value;
+        printf("Element pushed successfully\n");
+    }
+}
+
+int main()
+{
+    float value;
+
+    printf("Enter element to push: ");
+    scanf("%f", &value);
+
+    push(value);
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="465" height="95" alt="image" src="https://github.com/user-attachments/assets/55da0fbf-3a23-4ae7-98b6-bbba0eb5a6c4" />
 
 
 
@@ -62,11 +157,53 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#define SIZE 5
+
+int queue[SIZE], front = -1, rear = -1;
+
+void display()
+{
+    int i;
+
+    if (front == -1)
+    {
+        printf("Queue is empty");
+    }
+    else
+    {
+        printf("Queue elements are:\n");
+
+        for (i = front; i <= rear; i++)
+            printf("%d\n", queue[i]);
+    }
+}
+
+int main()
+{
+    int i;
+
+    printf("Enter 5 queue elements:\n");
+
+    for (i = 0; i < SIZE; i++)
+    {
+        scanf("%d", &queue[i]);
+        if (i == 0)
+            front = 0;
+        rear++;
+    }
+
+    display();
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="407" height="257" alt="image" src="https://github.com/user-attachments/assets/a32987c8-90e6-499b-aada-ea809cfe543b" />
+
 
 
 Result:
@@ -86,11 +223,46 @@ Algorithm:
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#define SIZE 5
+
+float queue[SIZE];
+int front = -1, rear = -1;
+
+void enqueue(float value)
+{
+    if (rear == SIZE - 1)
+    {
+        printf("Queue is full\n");
+    }
+    else
+    {
+        if (front == -1)
+            front = 0;
+
+        queue[++rear] = value;
+        printf("Element inserted successfully\n");
+    }
+}
+
+int main()
+{
+    float value;
+
+    printf("Enter element to insert: ");
+    scanf("%f", &value);
+
+    enqueue(value);
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="376" height="76" alt="image" src="https://github.com/user-attachments/assets/de1a89fc-9f26-4360-b9d4-9c48735b1d69" />
+
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -121,11 +293,56 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#define SIZE 5
+
+int queue[SIZE], front = -1, rear = -1;
+
+void dequeue()
+{
+    if (front == -1)
+    {
+        printf("Queue is empty");
+    }
+    else
+    {
+        printf("Deleted element: %d\n", queue[front]);
+        front++;
+
+        if (front > rear)
+        {
+            front = rear = -1;
+        }
+    }
+}
+
+int main()
+{
+    int i;
+
+    printf("Enter 5 elements:\n");
+
+    for (i = 0; i < SIZE; i++)
+    {
+        scanf("%d", &queue[i]);
+
+        if (i == 0)
+            front = 0;
+
+        rear++;
+    }
+
+    dequeue();
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="365" height="135" alt="image" src="https://github.com/user-attachments/assets/d3419111-e22b-49d6-b01b-5574a1b89bd6" />
+
 
 
 Result:
