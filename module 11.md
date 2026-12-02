@@ -12,10 +12,39 @@ Algorithm:
 5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 Program:
-//type your code here
+```
+#include <stdio.h>
 
+int max_of_four(int a, int b, int c, int d)
+{
+    if (a >= b && a >= c && a >= d)
+        return a;
+    else if (b >= a && b >= c && b >= d)
+        return b;
+    else if (c >= a && c >= b && c >= d)
+        return c;
+    else
+        return d;
+}
+
+int main()
+{
+    int n1, n2, n3, n4, greater;
+
+    printf("Enter four numbers: ");
+    scanf("%d %d %d %d", &n1, &n2, &n3, &n4);
+
+    greater = max_of_four(n1, n2, n3, n4);
+
+    printf("Greatest number = %d", greater);
+
+    return 0;
+}
+```
 Output:
-//paste your output here
+
+<img width="432" height="75" alt="image" src="https://github.com/user-attachments/assets/b3ec29e6-4de2-4dba-94ef-4083cc595cc1" />
+
 
 Result:
 Thus, the program  that create a function to find the greatest number is verified successfully.
@@ -36,10 +65,50 @@ Algorithm:
 7.	Call the calculate_the_max function with input values.
  
 Program:
-//type your code here
+
+```
+#include <stdio.h>
+
+void calculate_the_max(int n, int k)
+{
+    int a = 0, o = 0, x = 0;
+    int i, j;
+
+    for (i = 1; i <= n; i++)
+    {
+        for (j = i + 1; j <= n; j++)
+        {
+            if ((i & j) < k && (i & j) > a)
+                a = i & j;
+
+            if ((i | j) < k && (i | j) > o)
+                o = i | j;
+
+            if ((i ^ j) < k && (i ^ j) > x)
+                x = i ^ j;
+        }
+    }
+
+    printf("%d\n%d\n%d", a, o, x);
+}
+
+int main()
+{
+    int n, k;
+
+    printf("Enter n and k: ");
+    scanf("%d %d", &n, &k);
+
+    calculate_the_max(n, k);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+<img width="318" height="142" alt="image" src="https://github.com/user-attachments/assets/fb7fc14a-6781-4cce-90b4-3804bf2f6312" />
+
 
 Result:
 Thus, the program to print the maximum values for the AND, OR and XOR comparisons
@@ -59,10 +128,63 @@ Algorithm:
 5.	Use a for loop to iterate over the queries.
  
 Program:
-//type your code here
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int noshel, noque, i, type, x, y;
+
+    printf("Enter number of shelves and queries: ");
+    scanf("%d %d", &noshel, &noque);
+
+    int **shelarr = (int **)malloc(noshel * sizeof(int *));
+    int *nobookarr = (int *)calloc(noshel, sizeof(int));
+
+    for (i = 0; i < noshel; i++)
+        shelarr[i] = NULL;
+
+    for (i = 0; i < noque; i++)
+    {
+        scanf("%d", &type);
+
+        if (type == 1)
+        {
+            scanf("%d %d", &x, &y);
+
+            shelarr[x] = (int *)realloc(shelarr[x], (nobookarr[x] + 1) * sizeof(int));
+
+            shelarr[x][nobookarr[x]] = y;
+            nobookarr[x]++;
+        }
+        else if (type == 2)
+        {
+            scanf("%d %d", &x, &y);
+            printf("%d\n", shelarr[x][y]);
+        }
+        else if (type == 3)
+        {
+            scanf("%d", &x);
+            printf("%d\n", nobookarr[x]);
+        }
+    }
+
+    for (i = 0; i < noshel; i++)
+        free(shelarr[i]);
+
+    free(shelarr);
+    free(nobookarr);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+<img width="532" height="227" alt="image" src="https://github.com/user-attachments/assets/34624085-275e-4b77-9f64-4d61a266f3f4" />
+
 
 
 Result:
@@ -86,10 +208,33 @@ Algorithm:
 
 
 Program:
-//type your code here
+
+```
+#include <stdio.h>
+
+int main()
+{
+    int n, i, sum = 0;
+
+    scanf("%d", &n);
+
+    int a[n];
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+        sum = sum + a[i];
+    }
+
+    printf("%d", sum);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+<img width="105" height="162" alt="image" src="https://github.com/user-attachments/assets/9d4a82aa-6469-4905-9914-f0c13ca2e03f" />
 
  
 
@@ -99,7 +244,7 @@ Thus, the program prints the sum of the integers in the array is verified succes
 
 
  
-EXP NO 25: C PROGRAM TO COUNT THE NUMBER OF WORDS IN A      SENTENCE
+EXP NO 25: C PROGRAM TO COUNT THE NUMBER OF WORDS IN A  SENTENCE
 
 
 
@@ -120,10 +265,35 @@ o	If a character is not a space, it may belong to a word. If it's the first non-
 
 
 Program:
-//type your code here
+
+```
+#include <stdio.h>
+
+int main()
+{
+    char str[200];
+    int i, count = 0;
+
+    fgets(str, sizeof(str), stdin);
+
+    for (i = 0; str[i] != '\0'; i++)
+    {
+        if (str[i] != ' ' && (i == 0 || str[i - 1] == ' '))
+        {
+            count++;
+        }
+    }
+
+    printf("Number of words = %d", count);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+<img width="410" height="87" alt="image" src="https://github.com/user-attachments/assets/9b302664-8354-4b54-9b5b-488a443624f3" />
+
 
 
 
